@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_continuous",
+  "source_file": "code/Continuous.sas",
+  "source_blob_sha": "d322c45c302a64c9fd599163b1d026f528a8b76e",
+  "source_commit": "ef6dd53dcbf2a06ed91669445eaeb6e31940bdc3",
+  "notes": "Continuous-outcome exploration: transpose to long form, mean-by-group vline plots, OLS residuals from PROC MIXED, variance by time, individual profiles; run on 30 simulated patients (renal.renal stand-in built in autoexec); figure path rewritten to ./; correlation scatter and later covariance-model sections not included"
+}
