@@ -1,0 +1,225 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample data standing in for renal.renal (id, age, cardio, male, reject, HC0-HC10) */
+5          libname renal '.';
+NOTE: Library RENAL assigned path=..
+6          data renal.renal;
+7          input id age cardio male reject HC0 HC06 HC1 HC2 HC3 HC4 HC5 HC6 HC7 HC8 HC9 HC10;
+8          datalines;
+39         ;
+40         run;
+NOTE: DATA RENAL.RENAL
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set RENAL.RENAL has 30 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41
+42         *****************************************************************************************
+43         * DICHOTOMIZATION
+44         *****************************************************************************************;
+45
+46         data kidney_data;
+47         set renal.renal;
+48         patient_id=id;
+49         run;
+NOTE: DATA WORK.KIDNEY_DATA
+
+
+NOTE: There were 30 observations read from the data set RENAL.RENAL.
+NOTE: The data set WORK.KIDNEY_DATA has 30 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+50
+51         * TRANSFORMATION * ;
+52
+53         data renal.renal_dummy;
+54         set renal.renal;
+55         HC06 = log(HC06/HC0);
+56         HC1 = log(HC1/HC0);
+57         HC2 = log(HC2/HC0);
+58         HC3 = log(HC3/HC0);
+59         HC4 = log(HC4/HC0);
+60         HC5 = log(HC5/HC0);
+61         HC6 = log(HC6/HC0);
+62         HC7 = log(HC7/HC0);
+63         HC8 = log(HC8/HC0);
+64         HC9 = log(HC9/HC0);
+65         HC10 = log(HC10/HC0);
+66
+67         drop HC0;
+68         run;
+NOTE: DATA RENAL.RENAL_DUMMY
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      10 at 62:14   13 at 63:14   8 at 64:14   10 at 65:16
+
+NOTE: There were 30 observations read from the data set RENAL.RENAL.
+NOTE: The data set RENAL.RENAL_DUMMY has 30 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+69
+70
+71         * DICHOTOMIZATION, depending on NEGATIVE OR POSITIVE GROWTH * ;
+72
+73         data renal.renal_dummy_posneg;
+74         set renal.renal_dummy;
+75
+76         if missing(HC06) then H06=.;
+77         else if HC06<=0 then H06 = 0 ;
+78         else H06=1;
+79
+80         if missing(HC1) then H1=.;
+81         else if HC1<=0 then H1 = 0 ;
+82         else H1=1;
+83
+84         if missing(HC2) then H2=.;
+85         else if HC2<=0 then H2 = 0 ;
+86         else H2=1;
+87
+88         if missing(HC3) then H3=.;
+89         else if HC3<=0 then H3 = 0 ;
+90         else H3=1;
+91
+92         if missing(HC4) then H4=.;
+93         else if HC4<=0 then H4 = 0 ;
+94         else H4=1;
+95
+96         if missing(HC5) then H5=.;
+97         else if HC5<=0 then H5 = 0 ;
+98         else H5=1;
+99
+100        if missing(HC6) then H6=.;
+101        else if HC6<=0 then H6 = 0 ;
+102        else H6=1;
+103
+104        if missing(HC7) then H7=.;
+105        else if HC7<=0 then H7 = 0 ;
+106        else H7=1;
+107
+108        if missing(HC8) then H8=.;
+109        else if HC8<=0 then H8 = 0 ;
+110        else H8=1;
+111
+112        if missing(HC9) then H9=.;
+113        else if HC9<=0 then H9 = 0 ;
+114        else H9=1;
+115
+116        if missing(HC10) then H10=.;
+117        else if HC10<=0 then H10 = 0 ;
+118        else H10=1;
+119
+120        drop HC06 HC1 HC2 HC3 HC4 HC5 HC6 HC7 HC8 HC9 HC10;
+121        run;
+NOTE: DATA RENAL.RENAL_DUMMY_POSNEG
+
+
+NOTE: There were 30 observations read from the data set RENAL.RENAL_DUMMY.
+NOTE: The data set RENAL.RENAL_DUMMY_POSNEG has 30 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+122
+123
+124        * Create a narrow table;
+125
+126        data renal.renal_dummy_posneg (drop=H06 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10);
+127        set renal.renal_dummy_posneg;
+128        format haematocrit comma2.;
+129        length Yearsafter $ 10;
+130
+131        Yearsafter="HC06";
+132        haematocrit = H06;
+133        output;
+134
+135        Yearsafter="HC1";
+136        haematocrit = H1;
+137        output;
+138
+139        Yearsafter="HC2";
+140        haematocrit = H2;
+141        output;
+142
+143        Yearsafter="HC3";
+144        haematocrit = H3;
+145        output;
+146
+147        Yearsafter="HC4";
+148        haematocrit = H4;
+149        output;
+150
+151        Yearsafter="HC5";
+152        haematocrit = H5;
+153        output;
+154
+155        Yearsafter="HC6";
+156        haematocrit = H6;
+157        output;
+158
+159        Yearsafter="HC7";
+160        haematocrit = H7;
+161        output;
+162
+163        Yearsafter="HC8";
+164        haematocrit = H8;
+165        output;
+166
+167        Yearsafter="HC9";
+168        haematocrit = H9;
+169        output;
+170
+171        Yearsafter="HC10";
+172        haematocrit = H10;
+173        output;
+174
+175        run;
+NOTE: DATA RENAL.RENAL_DUMMY_POSNEG
+
+
+NOTE: There were 30 observations read from the data set RENAL.RENAL_DUMMY_POSNEG.
+NOTE: The data set RENAL.RENAL_DUMMY_POSNEG has 330 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+176
+177        data renal.renal_dummy_posneg (drop=Yearsafter);
+178        set renal.renal_dummy_posneg;
+179
+180        if Yearsafter="HC06" then months=6;
+181        else if Yearsafter="HC1" then months=12;
+182        else if Yearsafter="HC2" then months=24;
+183        else if Yearsafter="HC3" then months=36;
+184        else if Yearsafter="HC4" then months=48;
+185        else if Yearsafter="HC5" then months=60;
+186        else if Yearsafter="HC6" then months=72;
+187        else if Yearsafter="HC7" then months=84;
+188        else if Yearsafter="HC8" then months=96;
+189        else if Yearsafter="HC9" then months=108;
+190        else months=120;
+191
+192        months_c = months;
+193        run;
+NOTE: DATA RENAL.RENAL_DUMMY_POSNEG
+
+
+NOTE: There were 100 observations read from the data set RENAL.RENAL_DUMMY_POSNEG.
+NOTE: The data set RENAL.RENAL_DUMMY_POSNEG has 100 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+194
+195
+196        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+197        proc freq data=renal.renal_dummy_posneg;
+198        tables haematocrit*months / nocum nopercent norow nofreq plots=freqplot(orient=horizontal scale=percent);
+199        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

@@ -1,0 +1,103 @@
+                                                Mean Response by reject          09:55 Wednesday, December 9, 2026     1
+
+                                                  The Mixed Procedure
+                                                   Model Information              
+
+                                     Data Set                   WORK.KIDNEY_DATA_T
+                                     Dependent Variable                     haema1
+                                     Covariance Structure                 Diagonal
+                                     Estimation Method                        REML
+                                     Residual Variance Method              Profile
+                                     Fixed Effects SE Method           Model-Based
+                                     Degrees of Freedom Method            Residual
+
+                                                Class Level Information          
+
+                                       Class         Levels  Values              
+                                       ----------  --------  --------------------
+                                       time              10  1 2 3 4 5 6 7 8 9 10
+                                       patient_id         9  1 2 3 4 5 6 7 8 9   
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         1
+                                            Columns in X                 10
+                                            Columns in Z                  0
+                                            Subjects                      1
+                                            Max Obs per Subject          72
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            82
+                                       Number of Observations Used            72
+                                       Number of Observations Not Used        10
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates
+
+                                             Cov Parm  Estimate
+                                             --------  --------
+                                             Residual   17.5053
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        372.9
+                                           AIC (Smaller is Better)      374.9
+                                           AICC (Smaller is Better)     375.0
+                                           BIC (Smaller is Better)      377.1
+
+                                               Solution for Fixed Effects                        
+
+                       Effect    time      Estimate  Standard Error        DF   t Value  Pr > |t|
+                       --------  --------  --------  --------------  --------  --------  --------
+                       time      1          33.8111          1.3946        62     24.24    <.0001
+                       time      2          33.5000          1.3946        62     24.02    <.0001
+                       time      3          34.3875          1.4792        62     23.25    <.0001
+                       time      4          36.0000          1.4792        62     24.34    <.0001
+                       time      5          35.1875          1.4792        62     23.79    <.0001
+                       time      6          36.0250          1.4792        62     24.35    <.0001
+                       time      7          35.3000          1.7081        62     20.67    <.0001
+                       time      8          37.3200          1.8711        62     19.95    <.0001
+                       time      9          38.2400          1.8711        62     20.44    <.0001
+                       time      10         34.9833          1.7081        62     20.48    <.0001
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    time            10        62    511.84    <.0001
+
+                                                Mean Response by reject          09:55 Wednesday, December 9, 2026     2
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : est_var
+
+                                                            N
+                                                  time    Obs            Mean
+                                          -----------------------------------
+                                                     1      9      15.1054321
+
+                                                     2      9      29.7555556
+
+                                                     3      8      16.8885938
+
+                                                     4      8       8.9875000
+
+                                                     5      8       8.3610937
+
+                                                     6      8      13.4743750
+
+                                                     7      8      22.6633333
+
+                                                     8      8       7.1456000
+
+                                                     9      8      11.2824000
+
+                                                    10      8      11.9613889
+                                          -----------------------------------
+

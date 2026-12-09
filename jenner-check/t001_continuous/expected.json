@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-09T10:00:00Z",
+  "_captured_run_id": "r_fa678346e6454990897de726ba7a50d3",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set RENAL.RENAL has 30 observations and 17 variables.",
+    "NOTE: There were 30 observations read from the data set RENAL.RENAL.",
+    "NOTE: The data set WORK.KIDNEY_DATA has 30 observations and 18 variables.",
+    "NOTE: The data set WORK.KIDNEY_DATA_T has 360 observations and 7 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

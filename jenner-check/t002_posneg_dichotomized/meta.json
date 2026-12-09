@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_posneg_dichotomized",
+  "source_file": "code/Dichotomized.sas",
+  "source_blob_sha": "ecf06f66ba27cd62ab8648946b553eb9edd3fb16",
+  "source_commit": "ef6dd53dcbf2a06ed91669445eaeb6e31940bdc3",
+  "notes": "Log-ratio transform, positive/negative growth dichotomization, narrow table and PROC FREQ of the first section; renal.renal stand-in on 30 simulated patients built in autoexec"
+}
